@@ -78,7 +78,7 @@ When the last byte lands, the file is ready and queued for a virus scan. There i
     The answer is `201 Created` with the upload URL in `Location`, for example `https://yungle.co/files/01JB9Q3T6A1C3E5G7J9L1N3P5R`. **Store it.** It is what you resume against.
 
     <Warning>
-    Create an upload once. A second `POST` for the same file starts over with a new encryption key and abandons everything already sent. To continue, use `HEAD` (step 4).
+    Create an upload once. A second `POST` for the same file starts over with a new encryption key and abandons everything already sent. To continue, use `HEAD` (step 4). The one exception is an upload the server already completed: a second `POST` then returns it as finished, with `Upload-Offset` equal to its size, and does not start over.
     </Warning>
   </Step>
 
