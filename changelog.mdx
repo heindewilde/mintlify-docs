@@ -35,6 +35,12 @@ A version as a whole is retired the same way, with the same six months at least,
 
 ## Changes
 
+<Update label="2026-12-07" tags={["Uploads"]}>
+
+- tus uploads: a second `POST` for a file whose upload the server already completed now returns the finished upload, with `Upload-Offset` equal to its size. Before, it started over with a new encryption key, and the file that had arrived could no longer be downloaded. This could happen when the last `PATCH` landed but the server failed before marking the file ready, and a tus client then fell back from `HEAD` to `POST`. See [uploading large files](/guides/upload-large-files).
+
+</Update>
+
 <Update label="2026-11-09" tags={["API","Uploads"]}>
 
 - A file the virus scanner stopped inspecting partway, such as an archive nested too deep, too large once unpacked or holding too many files, now gets `scanResult: "unscanned"`. Before, it was recorded as `clean`. It is still not treated as infected, so it stays downloadable, but it gets no preview. See [Files and scanning](/concepts#files-and-scanning).
