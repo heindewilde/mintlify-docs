@@ -35,6 +35,12 @@ A version as a whole is retired the same way, with the same six months at least,
 
 ## Changes
 
+<Update label="2026-12-14" tags={["Uploads"]}>
+
+- tus uploads: when one part failed to reach storage while later parts of the same `PATCH` succeeded, the server could record an `Upload-Offset` past the missing part. A resume then skipped it, and the file was marked ready one part short, so it could not be scanned or downloaded. Now a failed part keeps the offset at that part, and a resume uploads it and everything after it again. You do not need to change anything: resume from the `Upload-Offset` a `HEAD` returns, as before. See [uploading large files](/guides/upload-large-files).
+
+</Update>
+
 <Update label="2026-11-09" tags={["API","Uploads"]}>
 
 - A file the virus scanner stopped inspecting partway, such as an archive nested too deep, too large once unpacked or holding too many files, now gets `scanResult: "unscanned"`. Before, it was recorded as `clean`. It is still not treated as infected, so it stays downloadable, but it gets no preview. See [Files and scanning](/concepts#files-and-scanning).
