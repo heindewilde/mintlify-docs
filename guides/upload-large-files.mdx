@@ -126,6 +126,7 @@ When the last byte lands, the file is ready and queued for a virus scan. There i
 
     - `423`: the previous `PATCH` on this file is still being processed. `HEAD` again after a few seconds.
     - `503` with the body `storage_unavailable`: Yungle's object storage is failing, and the server already retried for about a minute. Parts already committed are kept. Keep retrying every 30 seconds or so, for several minutes.
+    - `503` with the body `storage_unavailable` on a second `POST` for the same file: storage could not say whether the upload already finished, so the server changed nothing. Retry the same way. Better still, `HEAD` instead of `POST`.
   </Step>
 
   <Step title="Renew the token on long uploads">

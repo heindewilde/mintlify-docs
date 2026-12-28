@@ -35,6 +35,13 @@ A version as a whole is retired the same way, with the same six months at least,
 
 ## Changes
 
+<Update label="2026-12-28" tags={["Uploads"]}>
+
+- tus uploads: a second `POST` for a file, sent while object storage is failing, returns `503` with the body `storage_unavailable` and changes nothing. Before, the server could read the failure as "nothing uploaded yet" and start over with a new encryption key, and a file that had already arrived could then no longer be downloaded. Retry the `503`, or `HEAD` instead. See [uploading large files](/guides/upload-large-files).
+- A single-file transfer download that fails as it starts, because storage reset or a part of the file could not be decrypted, now returns `500`. Before, it could restart the upload service, which cut every upload and download in flight.
+
+</Update>
+
 <Update label="2026-11-09" tags={["API","Uploads"]}>
 
 - A file the virus scanner stopped inspecting partway, such as an archive nested too deep, too large once unpacked or holding too many files, now gets `scanResult: "unscanned"`. Before, it was recorded as `clean`. It is still not treated as infected, so it stays downloadable, but it gets no preview. See [Files and scanning](/concepts#files-and-scanning).
